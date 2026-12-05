@@ -1,33 +1,21 @@
 #!/usr/bin/env bash
+# Install Agent Skills Starter into your Claude Code / Cursor skills folder.
+# Usage:
+#   bash scripts/install.sh                 # install every skill
+#   bash scripts/install.sh video seo       # install only these categories
+#   DEST=~/.claude/skills bash scripts/install.sh   # custom destination
 set -euo pipefail
-
-DEST="${1:-}"
-shift || true
-
-if [[ -z "${DEST}" ]]; then
-  echo "Usage: ./scripts/install.sh <destination> [skill-name ...]"
-  echo "Example: ./scripts/install.sh ~/.claude/skills copywriting cro seo"
-  exit 1
-fi
-
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="$ROOT/skills"
-
+SRC="$(cd "$(dirname "$0")/../skills" && pwd)"
+DEST="${DEST:-.claude/skills}"
 mkdir -p "$DEST"
-
-if [[ "$#" -eq 0 ]]; then
-  echo "Installing all skills -> $DEST"
-  cp -R "$SRC"/. "$DEST"/
-else
-  for name in "$@"; do
-    if [[ ! -d "$SRC/$name" ]]; then
-      echo "Skip (not found): $name"
-      continue
-    fi
-    echo "Install $name"
-    rm -rf "$DEST/$name"
-    cp -R "$SRC/$name" "$DEST/$name"
+cats=("$@")
+if [ ${#cats[@]} -eq 0 ]; then cats=($(ls "$SRC")); fi
+count=0
+for c in "${cats[@]}"; do
+  if [ ! -d "$SRC/$c" ]; then echo "skip: no category '$c'"; continue; fi
+  for skill in "$SRC/$c"/*/; do
+    cp -R "$skill" "$DEST/" && count=$((count+1))
   done
-fi
-
-echo "Done."
+done
+echo "Installed $count skills into $DEST"
+echo "Start a new agent session to load them."
