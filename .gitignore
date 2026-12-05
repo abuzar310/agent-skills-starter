@@ -1,13 +1,11 @@
+# Editor / OS
 .DS_Store
 Thumbs.db
+# Python artifacts (keep skills clean)
 __pycache__/
 *.pyc
-.node_modules/
-.venv/
-.env
-.env.*
-*.pem
-.idea/
-.vscode/
-catalog.json
-skill-list.txt
+.coverage
+.coverage.*
+.pytest_cache/
+# Node
+node_modules/

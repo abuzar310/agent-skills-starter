@@ -1,3 +1,8 @@
+---
+name: offensive-vuln-classes
+description: Exploit development curriculum covering core vulnerability classes with real-world CVE case studies - stack/heap buffer overflows, use-after-free, integer overflows, format strings, type confusion, and race conditions.
+---
+
 # SKILL: Week 1: Vulnerability Classes with Real-World Examples
 
 ## Metadata
